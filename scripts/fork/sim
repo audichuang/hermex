@@ -26,7 +26,7 @@ LOCKS="${HOME}/Library/Caches/HermexSimulatorLocks"
 DEVICE_LOCK="${LOCKS}/{udid}.lock"
 BUILD_LOCK="/tmp/hermex-build.lock"
 OWNERS="${HOME}/Library/Developer/CoreSimulator/sim-vault/owners"
-SYNC="aghub-cli source sync audichuang/audi-skill -g --update --yes"
+INSTALL='uv tool install --force "git+https://github.com/audichuang/sim-vault@v4.2.0"'
 
 finish() {
   echo "${CMD} rc=$1" >&2
@@ -40,7 +40,7 @@ fi
 CMD=$1
 
 if ! command -v sim-vault >/dev/null; then
-  echo "sim-vault not found: ln -s ~/.aghub/modern-ios-guidance/scripts/sim-vault ~/.local/bin/sim-vault" >&2
+  echo "sim-vault not found: ${INSTALL}" >&2
   finish 127
 fi
 
@@ -50,7 +50,7 @@ fi
 shutdown_help="$(sim-vault shutdown --help 2>/dev/null)" || shutdown_help=""
 ensure_help="$(sim-vault ensure --help 2>/dev/null)" || ensure_help=""
 if [[ "$shutdown_help" != *--busy-lock* || "$ensure_help" != *--deny-other-leases* ]]; then
-  echo "sim-vault 版本過舊，先同步 audi-skill：${SYNC}" >&2
+  echo "sim-vault 版本過舊，請更新：${INSTALL}" >&2
   finish 2
 fi
 

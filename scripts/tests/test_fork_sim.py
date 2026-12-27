@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "scripts/fork/sim"
 NAME = "HERMEX iPhone 18 Pro Max"
 OWNER_PREFIX = "hermex:up:" + str(ROOT.resolve()) + ":"
-SYNC = "aghub-cli source sync audichuang/audi-skill -g --update --yes"
+INSTALL = 'uv tool install --force "git+https://github.com/audichuang/sim-vault@v4.2.0"'
 PROBES = [["sim-vault", "shutdown", "--help"], ["sim-vault", "ensure", "--help"]]
 
 STUB = r'''#!/usr/bin/env python3
@@ -241,7 +241,7 @@ class ForkSimTests(unittest.TestCase):
                     result, calls = self.invoke(command, **env)
                     self.assertEqual(result.returncode, 2)
                     self.assertEqual(calls, PROBES)
-                    self.assertIn(SYNC, result.stderr)
+                    self.assertIn(INSTALL, result.stderr)
                     self.assertEqual(result.stderr.splitlines()[-1], command + " rc=2")
                     self.assertEqual(self.owner_files(), [])
 
