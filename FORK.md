@@ -84,7 +84,7 @@ bullet); only the Hermex specifics are here.
   scripts/fork/sim park     # after a batch of work: shut down and archive, unless leased, building or testing
   ```
 
-  It needs sim-vault v3 and exits 2 with the sync command before touching a lease or an archive on an
+  It needs sim-vault v3 and exits 2 with the install command before touching a lease or an archive on an
   older one. Each `ensure` gets its own owner, `hermex:up:<checkout>:<random>`, recorded under
   `~/Library/Developer/CoreSimulator/sim-vault/owners/`; while that lease lives, a second `ensure` from the
   same checkout exits 8: the first session runs `down` (which hands back the recorded owner and deletes
